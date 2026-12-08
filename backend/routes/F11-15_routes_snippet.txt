@@ -1,0 +1,76 @@
+/*
+ | Paste these routes INSIDE the existing Route::middleware(['auth'])->group(function () { ... }) block
+ | in routes/web.php, after the Feature 10 routes. Do not paste the use-lines inside the group.
+ |
+ | Add these use-lines at the top of routes/web.php:
+ |   use App\Http\Controllers\Manager\ReportController;
+ |   use App\Http\Controllers\Manager\ShiftController;
+ |   use App\Http\Controllers\Manager\WorkflowController;
+ |   use App\Http\Controllers\Supplier\DocumentController;
+ |   use App\Http\Controllers\Supplier\ProfileController;
+ */
+
+    // Feature 11: Supplier Shipping Invoices & Compliance Documents
+    Route::get('/supplier/documents', [DocumentController::class, 'index'])
+        ->middleware('role:supplier')
+        ->name('supplier.documents');
+
+    Route::post('/supplier/documents', [DocumentController::class, 'store'])
+        ->middleware('role:supplier')
+        ->name('supplier.documents.store');
+
+    Route::get('/supplier/documents/{document}/download', [DocumentController::class, 'download'])
+        ->middleware('role:supplier')
+        ->name('supplier.documents.download');
+
+    // Feature 12: Supplier Data Storage & Restricted Access
+    Route::get('/supplier/profile', [ProfileController::class, 'show'])
+        ->middleware('role:supplier')
+        ->name('supplier.profile');
+
+    Route::put('/supplier/profile', [ProfileController::class, 'update'])
+        ->middleware('role:supplier')
+        ->name('supplier.profile.update');
+
+    // Feature 13: Shift Schedules & Workstation Assignments
+    Route::get('/manager/schedules', [ShiftController::class, 'index'])
+        ->middleware('role:warehouse_manager')
+        ->name('manager.schedules');
+
+    Route::post('/manager/schedules', [ShiftController::class, 'store'])
+        ->middleware('role:warehouse_manager')
+        ->name('manager.schedules.store');
+
+    Route::put('/manager/schedules/{shift}', [ShiftController::class, 'update'])
+        ->middleware('role:warehouse_manager')
+        ->name('manager.schedules.update');
+
+    Route::delete('/manager/schedules/{shift}', [ShiftController::class, 'destroy'])
+        ->middleware('role:warehouse_manager')
+        ->name('manager.schedules.destroy');
+
+    // Feature 14: Daily/Weekly Workflows & Pending Fulfillment Tasks
+    Route::get('/manager/workflows', [WorkflowController::class, 'index'])
+        ->middleware('role:warehouse_manager')
+        ->name('manager.workflows');
+
+    Route::post('/manager/workflows', [WorkflowController::class, 'storeWorkflow'])
+        ->middleware('role:warehouse_manager')
+        ->name('manager.workflows.store');
+
+    Route::post('/manager/tasks', [WorkflowController::class, 'storeTask'])
+        ->middleware('role:warehouse_manager')
+        ->name('manager.tasks.store');
+
+    Route::patch('/manager/tasks/{task}', [WorkflowController::class, 'updateTask'])
+        ->middleware('role:warehouse_manager')
+        ->name('manager.tasks.update');
+
+    // Feature 15: Inventory Turnover Reports & Supplier Performance Metrics
+    Route::get('/manager/reports', [ReportController::class, 'index'])
+        ->middleware('role:warehouse_manager')
+        ->name('manager.reports');
+
+    Route::get('/manager/reports/export', [ReportController::class, 'export'])
+        ->middleware('role:warehouse_manager')
+        ->name('manager.reports.export');
