@@ -4,3 +4,24 @@ vendor/
 dist/
 build/
 .phpunit.result.cache
+
+# Laravel generated files
+.env.backup
+.env.production
+/backend/bootstrap/cache/*.php
+/backend/storage/framework/sessions/*
+/backend/storage/framework/views/*
+/backend/storage/framework/cache/data/*
+/backend/storage/logs/*
+/backend/public/build
+/backend/public/hot
+/backend/public/storage
+/backend/database/*.sqlite
+auth.json
+*.log
+
+# Editor / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
