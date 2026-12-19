@@ -1,0 +1,13 @@
+routes/web.php e ei feature-er route block add koro (Route::middleware(['auth'])->group er bhetore).
+Upore ei use line gulo add koro (jodi na thake):
+
+use App\Http\Controllers\Supplier\ProfileController;
+
+    // Feature 12: Supplier Data Storage & Restricted Access
+    Route::get('/supplier/profile', [ProfileController::class, 'show'])
+        ->middleware('role:supplier')
+        ->name('supplier.profile');
+
+    Route::put('/supplier/profile', [ProfileController::class, 'update'])
+        ->middleware('role:supplier')
+        ->name('supplier.profile.update');
