@@ -1,0 +1,13 @@
+routes/web.php e ei feature-er route block add koro (Route::middleware(['auth'])->group er bhetore).
+Upore ei use line gulo add koro (jodi na thake):
+
+use App\Http\Controllers\BarcodeController;
+
+    // Feature 4: Barcode Printing & Scan Logs
+    Route::get('/inventory/barcode', [BarcodeController::class, 'index'])
+        ->middleware('role:warehouse_staff,warehouse_manager,administrator')
+        ->name('inventory.barcode');
+
+    Route::post('/inventory/barcode/print', [BarcodeController::class, 'printTag'])
+        ->middleware('role:warehouse_staff,warehouse_manager,administrator')
+        ->name('barcode.print');
