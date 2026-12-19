@@ -1,0 +1,13 @@
+routes/web.php e ei feature-er route block add koro (Route::middleware(['auth'])->group er bhetore).
+Upore ei use line gulo add koro (jodi na thake):
+
+use App\Http\Controllers\Logistics\VehicleController;
+
+    // Feature 8: Delivery Vehicles Availability & Status
+    Route::get('/logistics/vehicles', [VehicleController::class, 'index'])
+        ->middleware('role:logistics_coordinator,administrator')
+        ->name('logistics.vehicles');
+
+    Route::patch('/logistics/vehicles/{vehicle}/status', [VehicleController::class, 'updateStatus'])
+        ->middleware('role:logistics_coordinator,administrator')
+        ->name('logistics.vehicles.status');
