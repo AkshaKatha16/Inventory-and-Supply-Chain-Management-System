@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['created_by', 'title', 'body', 'severity', 'published_at'])]
+#[Fillable(['created_by', 'title', 'body', 'severity', 'audience', 'published_at'])]
 class Broadcast extends Model
 {
     public const SEVERITY_INFO = 'info';
@@ -14,6 +14,10 @@ class Broadcast extends Model
     public const SEVERITY_WARNING = 'warning';
 
     public const SEVERITY_EMERGENCY = 'emergency';
+
+    public const SEVERITIES = [self::SEVERITY_INFO, self::SEVERITY_WARNING, self::SEVERITY_EMERGENCY];
+
+    public const AUDIENCE_ALL = 'all';
 
     /**
      * @return array<string, string>
