@@ -40,7 +40,7 @@ Login and logout are supporting infrastructure and are not counted as features.
 
 ## 1. Class diagram
 
-![Class diagram](docs/class_diagram.png)
+![Class diagram](class_diagram%20.png)
 
 ### 1.1 Class diagram to code mapping
 
