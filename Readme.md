@@ -4,7 +4,7 @@
 **CSE470: Software Engineering | Section 09 | Group 9**
 Faculty: Sadif Ahmed
 Repository: https://github.com/AkshaKatha16/Inventory-and-Supply-Chain-Management-System
-Tech stack: Laravel 13 (PHP), Blade + Bootstrap 5, MySQL, MVC
+Tech stack: Laravel 13 (PHP), Blade + Bootstrap 5, SQLlite, MVC
 
 A role-based web application that digitalizes warehouse and stock operations. It has 20 features for 5 roles.
 
